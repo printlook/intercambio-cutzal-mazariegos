@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Intercambio Familia Cutzal Mazariegos</title>
+<meta name="description" content="Busca tu regalo, ábrelo con tu clave y descubre a quién le vas a regalar.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Intercambio Familia Cutzal Mazariegos">
+<meta property="og:description" content="Busca tu regalo, ábrelo con tu clave y descubre a quién le vas a regalar.">
+<meta property="og:image" content="https://printlook.github.io/intercambio-cutzal-mazariegos/portada.jpg">
+<meta name="theme-color" content="#0a1240">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ground:#0a1240;--deep:#070c2e;--stage:#5a1c6e;--paper:#fff;--ink:#1a1148;--row:178px;--band:26px}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;color:#fff;font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.name{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:700 17px/1.2 Figtree,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+svg{display:block;overflow:visible}
+[hidden]{display:none!important}
+#title:focus{outline:none}
+
+/* Cielo de Año Nuevo: el lienzo de los fuegos va detrás de todo */
+#sky{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(#0a1240,#1b2272 55%,var(--stage))}
+/* Papel picado */
+.picado{display:flex;justify-content:center;overflow:hidden;border-top:5px solid var(--deep);padding-bottom:6px}
+.picado svg{flex:none;width:clamp(74px,21.500vw,92px);margin-inline:3px;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.picado svg:nth-child(even){animation-delay:-2.5s}
+@keyframes sway{from{transform:perspective(300px) rotateX(-9deg) skewX(-1.5deg)}to{transform:perspective(300px) rotateX(9deg) skewX(1.5deg)}}
+
+header{text-shadow:0 2px 12px #0a1240;text-align:center;padding:20px 16px 8px;max-width:900px;margin:auto}
+h1{font-size:clamp(31px,7.2vw,60px)}
+header p{text-wrap:balance;margin:14px auto 0;max-width:34em;font-size:18px}
+
+/* Estantes: el tejido se repite una vez por fila y llega a las orillas */
+.shelves{background:repeat 0 0/52px var(--row);margin-top:4px}
+#gifts{list-style:none;margin:0 auto;padding:0 10px;max-width:1160px;display:flex;flex-wrap:wrap;justify-content:center}
+#gifts li{width:33.33%;height:var(--row);padding:0 5px var(--band);display:flex;align-items:flex-end;justify-content:center}
+.gift{background:none;padding:0;position:relative;width:var(--w);max-width:128px;animation:drop .7s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*45ms + .15s)}
+@keyframes drop{from{transform:translateY(-70px) rotate(-7deg);opacity:0}}
+.gift.hop svg{animation:hop .9s ease}
+@keyframes hop{0%,100%{transform:none}20%{transform:translateY(-12px) rotate(-5deg)}40%{transform:rotate(4deg)}60%{transform:translateY(-6px) rotate(-3deg)}80%{transform:rotate(2deg)}}
+@media(hover:hover){.gift:hover svg{animation:hop .9s ease}}
+.tag{position:absolute;left:50%;bottom:16%;transform:translateX(-50%) rotate(-3deg);background:var(--paper);color:var(--ink);padding:5px 9px;border-radius:4px;white-space:nowrap;font-size:15px;box-shadow:0 2px 0 rgb(10 18 64/.5)}
+.gift .long{font-size:12px;padding-inline:6px}
+.gift.open .bow{display:none}
+.gift.open .lid{transform:translate(8px,-13px) rotate(13deg);transform-box:fill-box;transform-origin:100% 100%}
+footer{padding:26px 16px 44px;text-align:center;background:var(--deep)}
+footer p{max-width:36em;margin:0 auto}
+@media(min-width:700px){:root{--row:206px;--band:30px}#gifts li{width:20%}.tag{font-size:17px}.gift .long{font-size:15px}}
+@media(min-width:1000px){#gifts li{width:16.66%}}
+
+/* Escenario del regalo */
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ground);color:#fff;overflow:hidden auto}
+dialog #sky{z-index:0}
+dialog::backdrop{background:var(--ground)}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 16px 28px;text-align:center;position:relative;z-index:1;text-shadow:0 2px 12px #0a1240}
+.stage :is(button,input,.card){text-shadow:none}
+.stage h2{font-size:clamp(28px,6.5vw,44px)}
+.stage p{margin:0;max-width:30em;font-size:18px}
+.back{position:absolute;top:10px;left:10px;min-height:44px;padding:0 16px;background:rgb(0 0 0/.35);border-radius:8px}
+form{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(100%,320px)}
+form label{font-weight:700}
+#code{width:100%;height:68px;border:0;border-radius:10px;background:#fff;color:var(--ink);font:700 34px Figtree,system-ui,sans-serif;text-align:center;letter-spacing:.18em}
+#err{min-height:1.5em;font-weight:700}
+form.no #code{animation:nope .4s}
+@keyframes nope{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.main:disabled{opacity:.7;cursor:progress}
+.main{min-height:52px;padding:12px 24px;border-radius:10px}
+.main{background:#fff;color:var(--ink)}
+.big{background:none;padding:0;width:min(62vw,270px,36vh);margin-top:34px;position:relative}
+.big .tag{font-size:19px;padding:7px 13px}
+.big g{transform-box:fill-box}
+.big.idle svg{animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035) rotate(.8deg)}}
+.big.shake svg{animation:hop .6s ease}
+.big .bow{transition:transform .7s cubic-bezier(.5,-.4,.8,.6),opacity .7s;transform-origin:50% 100%}
+.big .rib{transition:transform .7s ease-in,opacity .6s}
+.big .lid{transition:transform .9s cubic-bezier(.2,.8,.4,1),opacity .9s;transform-origin:100% 100%}
+.big.s1 .bow{transform:translate(60px,90px) rotate(140deg);opacity:0}
+.big.s2 .rib{transform:translateY(70px) scaleY(.3);opacity:0}
+.big.s3 .lid{transform:translate(70px,-120px) rotate(70deg);opacity:0}
+.big.s3{pointer-events:none}
+.big.s3 .tag{opacity:0;transition:opacity .3s}
+.wraps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;border:0;margin:0;padding:0}
+.wraps legend{padding:0 0 10px;margin:auto}
+.wraps button{width:48px;height:48px;border-radius:8px;padding:0;overflow:hidden;box-shadow:0 0 0 2px rgb(255 255 255/.45)}
+.wraps button[aria-pressed=true]{box-shadow:0 0 0 4px #fff}
+.card{width:min(100%,460px);background:#fff;color:var(--ink);border-radius:14px;padding:0 20px 32px;overflow:hidden;animation:rise .9s cubic-bezier(.2,1.3,.4,1) backwards}
+.card i{display:block;height:26px;margin:0 -20px 28px;background:0 0/52px 26px}
+.card .name{font-size:clamp(38px,11vw,62px);margin:12px 0 0;color:#b0124a;overflow-wrap:anywhere;animation:pop .7s cubic-bezier(.2,1.7,.4,1) 1s backwards}
+@keyframes rise{from{transform:translateY(46vh) scale(.25);opacity:0}}
+@keyframes pop{from{transform:scale(0) rotate(-8deg);opacity:0}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<div class="picado" id="picado" aria-hidden="true"></div>
+<header>
+  <h1>Intercambio Familia Cutzal Mazariegos</h1>
+  <p>Busca el regalo que lleva tu nombre y ábrelo con tu clave para saber a quién le vas a regalar.</p>
+</header>
+<main class="shelves" id="shelves"><ul id="gifts"></ul></main>
+<footer><p>No le cuentes a nadie quién te tocó. Si se te olvida, vuelve a entrar con tu clave y ábrelo otra vez.</p></footer>
+
+<dialog id="dlg" aria-labelledby="title">
+  <div class="stage">
+    <button class="back" id="back">Regresar</button>
+    <h2 id="title" tabindex="-1"></h2>
+    <p id="hint" aria-live="polite"></p>
+    <form id="ask" autocomplete="off">
+      <label for="code">Tu clave de 6 números</label>
+      <input id="code" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="err">
+      <p id="err" role="alert"></p>
+      <button class="main" id="yes">Ver mi regalo</button>
+    </form>
+    <button class="big" id="big"></button>
+    <fieldset class="wraps" id="wraps"><legend>Elige tu envoltura</legend></fieldset>
+    <div class="card" id="card"><i></i><div id="lead"></div><div class="name" id="who"></div></div>
+    <button class="main" id="done">Guardar el secreto</button>
+  </div>
+  <canvas id="confetti"></canvas>
+</dialog>
+
+<script>
+{
+const DATA = /*DATA*/{"salt":"A7Qgk1e_mff7I5t5","rounds":600000,"people":[["Yoli","B3HgtWuVCZ5400Y1/GBBtsdsNVohjgtks6qVq1BvvptOHqyqtPmTZyRdwIUPGqSY+ECCNg=="],["Luis","6IaReuWlw93bFssa3hllm/IzsnzeGUChyFyOJ9HRPZaO43JQX8jYKgJlEVYlt8xQ5kxUjw=="],["Ramona","YBkYHVfrUS8LwlE+I7R0XW2SXpOrgJ92ra1tZb68wC0EiEXBRTEz0ddZVI5yfEAWJt/7YQ=="],["Edgar","QHvoTmEmc0BYtHn1rYb9oEydkPDIcL4kMT++WzThDlNtTatgPwRWPiFKZaZTP76sjTU/bA=="],["Jeany (nena)","e40rn2CkL69NMfKXwYBKVAVKzRQX4qKoWtAF8cuPGcx0fhe/paHTYQNZX2i73Ej//Ah5mw=="],["Jeanne","0960YdKXMhMk839x/FU36Ej98CPusRKr0yb71cepOd9gS3Yh355iOg8fPzV69VdOJIgKHw=="],["Abigail","vsD3FIHcH0sfc9qt912pDiPLakeeZNzSGPJWks3WpZpvAGHQ6uNwdFAY4JUcj+fhFpuVWQ=="],["Pablo","djSj1+51qHu3mziaiqA3OgNxaw1JrnCc+2kx0NB/LVVdaFS3JzhvyZBe7YDNdy1ixcI6SA=="],["Mónica","wHSGRVOnHOLe7QKzOgJdnxEwc2UF3F7T5YANUtGkICFWXKeGtUYWLtP+QEZkjOlLAV7x9Q=="],["Kevin","dGQJFqaRgXNXzgjBKGTQl5ddVc+QcYkUPkreSaZPZ1Xs1bY4MTzmekDB8RKGd/kaNjAFmw=="],["Miguel","Dg4vjQ6aKhPFJTxmjrSmQsrRvgFb7VZ1mOuJQxcbJg/emFTn1ZqZtrh5KJd/rXP0P60K3A=="],["David","3jV18rlbKJcKouAsOEMLkkOFTCfwKa4C1uY8GgTL2iRDe8yGBIBDyAMcfqrvWW8K1S/kvQ=="],["Manolo","FXYWd5e+IxL53ZtwuxMZzOgBvwAPb7+LygOoNFCT6kjrT34818AP/S3tV/3nf6+jnL1RLQ=="],["Muñeca","XfNEwb000EgN9VxyV6Y24dV8qM5LpD6Yr8wafJjlBubtNaS7ivwlYVl2jPv9g3JsJhf9XA=="],["Natali","BQE2c1vIukRxFpZdr72S1ei42/gWVnHPIUs2LzwNmCPqQzDvjPN6BBS4Ipgs032jMZpIWw=="],["Jorge","1sdFPaeqD0it73G/y0ZqIuiUkYw1q+kNt3iTMctfO0a4dfNIr3D66DY5AXpa055FG4mTyQ=="],["Rodolfo","J73o95SMuI/EQcpI0IDcYKM7L31NPxmw9Ob3MwGoO4k7BWDrFJXtA+1u8IbN1EUS8zfIrA=="]]}/*END*/;
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Plantillas de envoltura: papel, dibujo, listón y color del fondo al abrir
+const WRAPS = [
+  {n:'Lunares',  bg:'#ffbe1a', rib:'#1d3fbf', stage:'#b0124a', art:'<circle cx="7" cy="7" r="4" fill="#fff"/><circle cx="19" cy="19" r="4" fill="#ff6a3d"/>', s:26},
+  {n:'Rombos',   bg:'#0fa3a3', rib:'#ff5a36', stage:'#0b4f6c', art:'<path d="M13 1 25 13 13 25 1 13Z" fill="#ffd54a"/><path d="M13 7 19 13 13 19 7 13Z" fill="#0b4f6c"/>', s:26},
+  {n:'Rayas',    bg:'#ffffff', rib:'#0c8f8f', stage:'#c41f3e', art:'<path d="M0 0h8v20H0z" fill="#e0234e"/><path d="M12 0h3v20h-3z" fill="#ffbe1a"/>', s:20},
+  {n:'Zigzag',   bg:'#2747d8', rib:'#ffbe1a', stage:'#1767c4', art:'<path d="M0 8 8 0l8 8 8-8v5l-8 8-8-8-8 8z" fill="#7fd8ff"/><path d="M0 20 8 12l8 8 8-8v5l-8 8-8-8-8 8z" fill="#ff7fae"/>', s:24},
+  {n:'Estrellas',bg:'#ff5a36', rib:'#7a1050', stage:'#8a1538', art:'<path d="m13 3 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffe08a"/>', s:28},
+  {n:'Flores',   bg:'#f58ab8', rib:'#0b7d6e', stage:'#0b6b62', art:'<g fill="#fff"><circle cx="14" cy="8" r="4.5"/><circle cx="20" cy="13" r="4.5"/><circle cx="17.500" cy="20" r="4.500"/><circle cx="10.500" cy="20" r="4.500"/><circle cx="8" cy="13" r="4.500"/></g><circle cx="14" cy="14.500" r="4" fill="#ffbe1a"/>', s:30},
+];
+$('defs').innerHTML = WRAPS.map((w,i) => `<pattern id="w${i}" width="${w.s}" height="${w.s}" patternUnits="userSpaceOnUse"><rect width="${w.s}" height="${w.s}" fill="${w.bg}"/>${w.art}</pattern>`).join('');
+
+// Franja tejida de los estantes y de la tarjeta
+const weave = h => 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="52" height="${h}"><g transform="translate(0 ${h-27+(h===26)})"><path d="M0 0h52v26H0z" fill="#1d3fbf"/><path d="M0 0h52v4H0zM0 22h52v4H0z" fill="#ffbe1a"/><path d="m13 5 8 8-8 8-8-8z" fill="#ff5a36"/><path d="m13 9 4 4-4 4-4-4z" fill="#fff"/><path d="m39 5 8 8-8 8-8-8z" fill="#12b5ab"/><path d="m39 9 4 4-4 4-4-4z" fill="#ffbe1a"/><path d="M26 7v12M0 7v12M52 7v12" stroke="#f58ab8" stroke-width="4"/></g></svg>`) + '")';
+const wide = matchMedia('(min-width:700px)');
+const shelf = () => { $('shelves').style.backgroundImage = weave(wide.matches ? 206 : 178); };
+shelf(); wide.addEventListener('change', shelf);
+$('card').firstElementChild.style.backgroundImage = weave(26);
+
+// Papel picado: las cuatro banderas del centro llevan el año
+const YEAR = '2027';
+const flag = (c, t) => `<svg viewBox="0 0 92 70"><path fill="${c}" fill-rule="evenodd" d="M0 0h92v54l-7.700 9-7.700-9-7.600 9-7.700-9-7.700 9-7.600-9-7.700 9-7.700-9-7.600 9-7.700-9-7.700 9L0 54Z${t ? '' : ' M46 10l9 11-9 11-9-11Z M24 14l6 7-6 7-6-7Z M68 14l6 7-6 7-6-7Z M10 38h12v5H10Z M28 38h12v5H28Z M52 38h12v5H52Z M70 38h12v5H70Z'}"/>${t ? `<text x="46" y="45" text-anchor="middle" font-family="Chango,Arial Black,sans-serif" font-size="42" fill="#0a1240">${t}</text>` : ''}</svg>`;
+$('picado').innerHTML = Array.from({length:24}, (_,i) => flag(['#ffbe1a','#12b5ab','#ff7fae','#fff','#ff6a3d'][i%5], YEAR[i-10])).join('');
+
+const box = (w,h) => { const r = WRAPS[w].rib, H = h+56, t = 56; return `<svg viewBox="0 0 120 ${H}" aria-hidden="true">
+<path d="M10 ${t}h100v${h}H10z" fill="url(#w${w})"/><path d="M10 ${t}h100v9H10z" fill="#000" opacity=".2"/>
+<g class="rib"><path d="M51 ${t}h18v${h}H51z" fill="${r}"/></g>
+<g class="lid"><path d="M3 36h114v22H3z" fill="url(#w${w})"/><path d="M3 54h114v4H3z" fill="#000" opacity=".16"/><g class="rib"><path d="M51 36h18v22H51z" fill="${r}"/></g></g>
+<g class="bow" fill="${r}"><path d="M60 34C44 6 18 4 18 19s22 19 42 15Z"/><path d="M60 34c16-28 42-30 42-15s-22 19-42 15Z"/><path d="M57 34 40 52l12-2 4 7 8-22Zm6 0 17 18-12-2-4 7-8-22Z"/><path d="M56 30C46 15 30 13 29 19s14 13 27 11ZM64 30c10-15 26-17 27-11s-14 13-27 11Z" fill="#000" opacity=".22"/><rect x="51" y="25" width="18" height="14" rx="6"/></g></svg>`; };
+
+// Se recuerda en este teléfono qué regalos ya se abrieron y con qué envoltura
+const KEY = 'intercambio-cutzal-mazariegos';
+let saved = {opened:[], wraps:{}};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.salt === DATA.salt) saved = s; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({...saved, salt:DATA.salt})); } catch {} };
+
+const HEIGHTS = [78,62,92,70,84,58];
+const wrapOf = i => saved.wraps[i] ?? (i*5 + (i/6|0)) % 6;
+const list = $('gifts');
+DATA.people.forEach(([name], i) => {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.className = 'gift'; b.style.cssText = `--i:${i};--w:${[92,98,86,96][i%4]}%`;
+  b.onclick = () => start(i);
+  li.append(b); list.append(li); paint(i);
+});
+function paint(i) {
+  const b = list.children[i].firstElementChild, name = DATA.people[i][0], open = saved.opened.includes(i);
+  b.innerHTML = box(wrapOf(i), HEIGHTS[i%6]) + '<span class="tag name"></span>';
+  b.lastElementChild.textContent = name;
+  b.lastElementChild.classList.toggle('long', name.length > 9);
+  b.classList.toggle('open', open);
+  b.setAttribute('aria-label', `Regalo de ${name}${open ? ', ya abierto' : ''}`);
+}
+if (!calm) setInterval(() => {
+  if ($('dlg').open || document.hidden) return;
+  const c = [...list.querySelectorAll('.gift:not(.open)')], b = c[Math.random()*c.length|0];
+  if (b) { b.classList.add('hop'); setTimeout(() => b.classList.remove('hop'), 950); }
+}, 3200);
+
+// La pareja está cifrada con la clave: si la clave no es la correcta, decrypt falla.
+async function secret(i, code) {
+  const [name, data] = DATA.people[i], enc = new TextEncoder(), raw = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+  const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', hash:'SHA-256', iterations:DATA.rounds, salt:enc.encode(DATA.salt + '|' + name)},
+    base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:raw.slice(0,12)}, key, raw.slice(12));
+  return new TextDecoder().decode(out).replace(/\0+$/, '');
+}
+
+const sky = $('sky'), dlg = $('dlg'), big = $('big');
+const STEPS = ['Toca el moño para desatarlo.', 'Ahora toca el listón para quitarlo.', 'Ya casi. Toca la tapa para levantarla.'];
+let found = '', visit = 0, cur = 0, step = 0, busy = false, timer = 0;
+const show = (...ids) => ['hint','ask','big','wraps','card','done'].forEach(x => { $(x).hidden = !ids.includes(x); });
+
+WRAPS.forEach((w,k) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.title = w.n; b.setAttribute('aria-label', w.n);
+  b.innerHTML = `<svg width="48" height="48" aria-hidden="true"><rect width="48" height="48" fill="url(#w${k})"/></svg>`;
+  b.onclick = () => { saved.wraps[cur] = k; save(); paint(cur); dress(); };
+  $('wraps').append(b);
+});
+function dress() {
+  const k = wrapOf(cur);
+  dlg.style.setProperty('--stage', WRAPS[k].stage);
+  big.innerHTML = box(k, 80) + '<span class="tag name"></span>';
+  big.lastElementChild.textContent = DATA.people[cur][0];
+  [...$('wraps').querySelectorAll('button')].forEach((b,j) => b.setAttribute('aria-pressed', j === k));
+}
+function start(i) {
+  clearTimeout(timer); cur = i; step = 0; busy = false; dress();
+  const name = DATA.people[i][0];
+  big.className = 'big';
+  found = ''; visit++;
+  $('title').textContent = `Hola, ${name}`;
+  $('hint').textContent = 'Escribe la clave que te mandó Pablo en tu mensaje.';
+  $('code').value = ''; $('err').textContent = ''; $('yes').disabled = false; $('yes').textContent = 'Ver mi regalo';
+  show('hint','ask'); dlg.prepend(sky); dlg.showModal(); dlg.scrollTop = 0; $('code').focus();
+}
+$('code').oninput = () => { $('err').textContent = ''; };
+$('ask').onsubmit = async e => {
+  e.preventDefault();
+  if ($('yes').disabled) return;
+  const name = DATA.people[cur][0], me = visit, code = $('code').value.replace(/\D/g, '');
+  const fail = t => { $('err').textContent = t; $('ask').classList.remove('no'); void $('ask').offsetWidth; $('ask').classList.add('no'); $('code').focus(); $('code').select(); };
+  if (code.length !== 6) return fail('La clave tiene 6 números.');
+  if (!globalThis.crypto?.subtle) return fail('Este navegador no puede abrirlo. Abre el link en Chrome o Safari.');
+  $('yes').disabled = true; $('yes').textContent = 'Revisando tu clave…';
+  let ans = '';
+  try { ans = await secret(cur, code); } catch {}
+  if (me !== visit) return;
+  $('yes').disabled = false; $('yes').textContent = 'Ver mi regalo';
+  if (!ans) return fail(`Esa clave no abre el regalo de ${name}. Revísala en tu mensaje.`);
+  found = ans; $('code').value = '';
+  label(); show('hint','big','wraps'); big.classList.add('idle'); big.focus({focusVisible:false});
+};
+function label() { $('hint').textContent = STEPS[step]; big.setAttribute('aria-label', STEPS[step]); }
+big.onclick = () => {
+  if (busy) return;
+  busy = true; step++; $('wraps').hidden = true;
+  big.classList.remove('idle'); big.classList.add('shake', 's' + step);
+  if (step < 3) { label(); timer = setTimeout(() => { big.classList.remove('shake'); busy = false; }, calm ? 0 : 600); }
+  else { boom(70); timer = setTimeout(reveal, calm ? 0 : 750); }
+};
+function reveal() {
+  const name = DATA.people[cur][0];
+  if (!saved.opened.includes(cur)) saved.opened.push(cur);
+  save(); paint(cur);
+  $('title').textContent = `${name}, este es tu secreto`;
+  $('lead').textContent = 'Te toca regalarle a';
+  $('who').textContent = found;
+  show('card','done'); dlg.scrollTop = 0; $('title').focus();
+  timer = setTimeout(() => { boom(120); finale(); }, 1100);
+}
+const close = () => dlg.close();
+$('back').onclick = $('done').onclick = close;
+dlg.addEventListener('close', () => { document.body.prepend(sky); clearTimeout(timer); visit++; found = ''; $('code').value = ''; bits = []; $('who').textContent = ''; list.children[cur].firstElementChild.focus({focusVisible:false}); });
+
+// Fuegos artificiales del cielo
+const sc = sky.getContext('2d'), COLORS = ['#ffd24a','#ff5f8f','#4fe3d4','#8fb8ff','#ff8a4a','#c79bff','#fff'];
+const stars = Array.from({length:90}, () => [Math.random(), Math.random()*.8, Math.random()*1.3+.4, Math.random()*.6+.25]);
+let SW = 0, SH = 0, rockets = [], sparks = [], last = 0, next = 300;
+const starCv = document.createElement('canvas');
+function size() {
+  const w = sky.clientWidth, h = sky.clientHeight, d = Math.min(devicePixelRatio || 1, 1.5);
+  if (!w || (w === SW && h === SH)) return;
+  SW = w; SH = h; sky.width = w*d; sky.height = h*d; sc.setTransform(d,0,0,d,0,0);
+  starCv.width = w; starCv.height = h; const c = starCv.getContext('2d'); c.fillStyle = '#fff';
+  for (const [x,y,r,a] of stars) { c.globalAlpha = a; c.beginPath(); c.arc(x*w,y*h,r,0,7); c.fill(); }
+  if (calm) still();
+}
+function launch(x = SW*(.08 + Math.random()*.84), y = SH*(.08 + Math.random()*.42)) {
+  if (rockets.length > 12) return;
+  const t = 48 + Math.random()*16; // cuadros hasta estallar
+  rockets.push({x, y:SH+8, vx:0, vy:-(SH+8-y)*2/t, g:(SH+8-y)*2/(t*t), t});
+}
+function burst(x, y) {
+  const kind = Math.random()*4|0, c = COLORS[Math.random()*COLORS.length|0], c2 = COLORS[Math.random()*COLORS.length|0];
+  const n = kind === 1 ? 44 : 76, p = Math.min(1.25, .75 + SW/2400) * (3.2 + Math.random()*1.6);
+  for (let i = 0; i < n && sparks.length < 900; i++) {
+    const a = i/n*Math.PI*2, v = kind === 1 ? p : p*Math.sqrt(Math.random());   // 1: anillo
+    sparks.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, d:kind === 2 ? .0085 : .014 + Math.random()*.008, // 2: sauce
+      g:kind === 2 ? .035 : .022, c:kind === 2 ? '#ffd24a' : i%3 ? c : c2, r:kind === 2 ? 1.6 : 2.2, tail:kind === 2 ? 13 : 7, tw:kind === 3}); // 3: centellea
+  }
+}
+function finale() { if (!calm) for (let i = 0; i < 9; i++) setTimeout(() => { if (dlg.open) launch(); }, i*170); }
+function still() {
+  sc.clearRect(0,0,SW,SH); sc.drawImage(starCv,0,0,SW,SH);
+  [[.16,.2],[.84,.14],[.68,.42],[.3,.52]].forEach(([x,y],k) => { sc.strokeStyle = COLORS[k]; sc.lineWidth = 2; sc.globalAlpha = .75;
+    for (let i = 0; i < 28; i++) { const a = i/28*Math.PI*2, r = i%2 ? 62 : 44; sc.beginPath(); sc.moveTo(x*SW+Math.cos(a)*16,y*SH+Math.sin(a)*16); sc.lineTo(x*SW+Math.cos(a)*r,y*SH+Math.sin(a)*r); sc.stroke(); } });
+  sc.globalAlpha = 1;
+}
+function paintSky(now) {
+  requestAnimationFrame(paintSky);
+  const dt = now - last; if (dt < 14) return;
+  const k = Math.min(dt/16.7, 3); last = now;
+  if ((next -= Math.min(dt, 100)) < 0) { launch(); if (Math.random() < .3) launch(); next = 420 + Math.random()*700; }
+  sc.globalCompositeOperation = 'source-over'; sc.globalAlpha = 1; sc.clearRect(0,0,SW,SH); sc.drawImage(starCv,0,0,SW,SH);
+  sc.globalCompositeOperation = 'lighter';
+  rockets = rockets.filter(o => { o.y += o.vy*k; o.vy += o.g*k; o.t -= k;
+    sc.globalAlpha = .9; sc.strokeStyle = '#ffe9b0'; sc.lineWidth = 2; sc.beginPath(); sc.moveTo(o.x,o.y - o.vy*4 + 4); sc.lineTo(o.x,o.y); sc.stroke();
+    if (o.t <= 0) { burst(o.x,o.y); return false; } return true; });
+  const drag = Math.pow(.972, k);
+  sparks = sparks.filter(o => { o.x += o.vx*k; o.y += o.vy*k; o.vx *= drag; o.vy = o.vy*drag + o.g*k; o.life -= o.d*k;
+    if (o.life <= 0) return false;
+    sc.globalAlpha = o.tw && o.life < .6 && Math.random() < .5 ? .1 : Math.min(1, o.life*1.4); sc.strokeStyle = o.c; sc.lineWidth = o.r; sc.lineCap = 'round';
+    sc.beginPath(); sc.moveTo(o.x - o.vx*o.tail, o.y - o.vy*o.tail); sc.lineTo(o.x,o.y); sc.stroke(); return true; });
+  sc.globalAlpha = 1;
+}
+size(); addEventListener('resize', size);
+if (!calm) { launch(SW*.2, SH*.2); launch(SW*.8, SH*.14); requestAnimationFrame(paintSky); }
+// Tocar el cielo lanza un cohete
+document.querySelector('header').addEventListener('pointerdown', e => { if (!calm) launch(e.clientX, e.clientY); });
+
+// Confeti
+const cv = $('confetti'), ctx = cv.getContext('2d');
+let bits = [], raf = 0;
+function boom(n) {
+  if (calm) return;
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const cols = ['#ffbe1a','#fff','#12b5ab','#ff7fae','#ff6a3d','#7fd8ff'];
+  for (let i = 0; i < n; i++) { const a = -Math.PI*(.12 + Math.random()*.76), v = 7 + Math.random()*13;
+    bits.push({x:W/2, y:H*.52, vx:Math.cos(a)*v*Math.max(.7,W/900), vy:Math.sin(a)*v, r:Math.random()*6, s:.1+Math.random()*.2, w:6+Math.random()*8, c:cols[i%6]}); }
+  cancelAnimationFrame(raf); tick();
+}
+function tick() {
+  ctx.clearRect(0,0,cv.width,cv.height);
+  bits = bits.filter(b => b.y < cv.height + 20);
+  for (const b of bits) { b.x += b.vx; b.y += b.vy; b.vx *= .985; b.vy = Math.min(b.vy + .28, 5); b.r += b.s;
+    ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.r); ctx.scale(1, Math.cos(b.r*1.7)); ctx.fillStyle = b.c; ctx.fillRect(-b.w/2,-b.w/3,b.w,b.w*.66); ctx.restore(); }
+  if (bits.length) raf = requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
